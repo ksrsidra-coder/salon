@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sidra Beauty Salon</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #fff8fb;
+            color: #333;
+        }
+
+        /* ================= HEADER ================= */
+
+        header {
+            background: #8e3b68;
+            color: white;
+            padding: 18px 7%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 16px;
+        }
+
+        nav a:hover {
+            color: #ffd1e5;
+        }
+
+        .menu {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+
+        /* ================= HERO ================= */
+
+        .hero {
+
+            height: 650px;
+
+            background:
+                linear-gradient(
+                    rgba(0,0,0,0.45),
+                    rgba(0,0,0,0.45)
+                ),
+
+                url("https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=80");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+
+            background: #d85b91;
+            color: white;
+
+            padding: 14px 32px;
+
+            border-radius: 30px;
+
+            text-decoration: none;
+            font-weight: bold;
+
+            border: none;
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #b83d72;
+            transform: translateY(-3px);
+        }
+
+
+        /* ================= GENERAL ================= */
+
+        section {
+            padding: 80px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            color: #8e3b68;
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            color: #777;
+            font-size: 17px;
+        }
+
+
+        /* ================= ABOUT ================= */
+
+        .about {
+
+            display: flex;
+            align-items: center;
+
+            gap: 60px;
+        }
+
+        .about-image {
+            width: 50%;
+        }
+
+        .about-image img {
+
+            width: 100%;
+            height: 450px;
+
+            object-fit: cover;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .about-text {
+            width: 50%;
+        }
+
+        .about-text h2 {
+
+            color: #8e3b68;
+
+            font-size: 38px;
+
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+
+            line-height: 1.9;
+
+            color: #666;
+
+            margin-bottom: 18px;
+        }
+
+
+        /* ================= SERVICES ================= */
+
+        .services {
+            background: #fff0f6;
+        }
+
+        .service-container {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 25px;
+        }
+
+        .service-card {
+
+            background: white;
+
+            padding: 35px 25px;
+
+            text-align: center;
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 5px 25px rgba(0,0,0,0.08);
+
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+
+            transform: translateY(-10px);
+
+            box-shadow:
+                0 15px 35px rgba(0,0,0,0.12);
+        }
+
+        .service-icon {
+
+            font-size: 50px;
+
+            margin-bottom: 18px;
+        }
+
+        .service-card h3 {
+
+            color: #8e3b68;
+
+            font-size: 22px;
+
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+
+            color: #777;
+
+            line-height: 1.6;
+        }
+
+        .price {
+
+            color: #d85b91;
+
+            font-size: 21px;
+
+            font-weight: bold;
+
+            margin-top: 18px;
+        }
+
+
+        /* ================= GALLERY ================= */
+
+        .gallery-container {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+        }
+
+        .gallery-item {
+
+            overflow: hidden;
+
+            border-radius: 18px;
+        }
+
+        .gallery-item img {
+
+            width: 100%;
+
+            height: 280px;
+
+            object-fit: cover;
+
+            display: block;
+
+            transition: 0.5s;
+        }
+
+        .gallery-item:hover img {
+
+            transform: scale(1.1);
+        }
+
+
+        /* ================= WHY US ================= */
+
+        .why-us {
+
+            background: #8e3b68;
+
+            color: white;
+        }
+
+        .why-us .section-title h2 {
+
+            color: white;
+        }
+
+        .why-us .section-title p {
+
+            color: #eee;
+        }
+
+        .why-container {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 25px;
+        }
+
+        .why-card {
+
+            text-align: center;
+
+            padding: 25px;
+        }
+
+        .why-icon {
+
+            font-size: 45px;
+
+            margin-bottom: 15px;
+        }
+
+        .why-card h3 {
+
+            margin-bottom: 10px;
+        }
+
+        .why-card p {
+
+            color: #eee;
+
+            line-height: 1.6;
+        }
+
+
+        /* ================= APPOINTMENT ================= */
+
+        .appointment {
+
+            background: #fff0f6;
+        }
+
+        .form-box {
+
+            max-width: 700px;
+
+            margin: auto;
+
+            background: white;
+
+            padding: 40px;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 10px 35px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+
+            display: block;
+
+            font-weight: bold;
+
+            margin-bottom: 8px;
+
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+
+            width: 100%;
+
+            padding: 14px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 8px;
+
+            outline: none;
+
+            font-size: 15px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+
+            border-color: #d85b91;
+        }
+
+        #successMessage {
+
+            display: none;
+
+            margin-top: 20px;
+
+            padding: 15px;
+
+            border-radius: 8px;
+
+            background: #d8f5df;
+
+            color: #18753b;
+
+            text-align: center;
+        }
+
+
+        /* ================= CONTACT ================= */
+
+        .contact-container {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 25px;
+        }
+
+        .contact-card {
+
+            background: white;
+
+            padding: 35px 20px;
+
+            text-align: center;
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        .contact-icon {
+
+            font-size: 45px;
+
+            margin-bottom: 15px;
+        }
+
+        .contact-card h3 {
+
+            color: #8e3b68;
+
+            margin-bottom: 12px;
+        }
+
+        .contact-card p {
+
+            color: #777;
+
+            line-height: 1.7;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+
+            background: #321525;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 35px 20px;
+        }
+
+        footer h2 {
+
+            margin-bottom: 10px;
+        }
+
+        footer p {
+
+            color: #ddd;
+
+            margin-top: 8px;
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media(max-width: 900px) {
+
+            .service-container {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .why-container {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .about {
+
+                flex-direction: column;
+            }
+
+            .about-image,
+            .about-text {
+
+                width: 100%;
+            }
+
+            .gallery-container {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .contact-container {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+        }
+
+
+        @media(max-width: 600px) {
+
+            header {
+
+                padding: 18px 5%;
+            }
+
+            .menu {
+
+                display: block;
+            }
+
+            nav {
+
+                display: none;
+
+                position: absolute;
+
+                top: 70px;
+
+                left: 0;
+
+                width: 100%;
+
+                background: #8e3b68;
+
+                padding: 15px 25px;
+            }
+
+            nav.active {
+
+                display: block;
+            }
+
+            nav a {
+
+                display: block;
+
+                margin: 18px 0;
+            }
+
+            .hero {
+
+                height: 550px;
+            }
+
+            .hero h1 {
+
+                font-size: 40px;
+            }
+
+            .hero p {
+
+                font-size: 17px;
+            }
+
+            section {
+
+                padding: 60px 5%;
+            }
+
+            .service-container,
+            .why-container,
+            .gallery-container,
+            .contact-container {
+
+                grid-template-columns: 1fr;
+            }
+
+            .about-image img {
+
+                height: 350px;
+            }
+
+            .gallery-item img {
+
+                height: 300px;
+            }
+
+            .form-box {
+
+                padding: 25px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <div class="logo">
+            ✨ Sidra Beauty Salon
+        </div>
+
+        <div
+            class="menu"
+            onclick="toggleMenu()">
+
+            ☰
+
+        </div>
+
+        <nav id="navbar">
+
+            <a href="#home">Home</a>
+
+            <a href="#about">About</a>
+
+            <a href="#services">Services</a>
+
+            <a href="#gallery">Gallery</a>
+
+            <a href="#appointment">Appointment</a>
+
+            <a href="#contact">Contact</a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- ================= HERO ================= -->
+
+    <section
+        class="hero"
+        id="home">
+
+        <div class="hero-content">
+
+            <h1>
+                Welcome to Sidra Beauty Salon
+            </h1>
+
+            <p>
+                Where beauty meets confidence.
+                Get professional beauty services
+                and discover your perfect look.
+            </p>
+
+            <a
+                href="#appointment"
+                class="btn">
+
+                Book Appointment
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= ABOUT ================= -->
+
+    <section id="about">
+
+        <div class="about">
+
+
+            <div class="about-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1000&q=80"
+                    alt="Sidra Beauty Salon">
+
+            </div>
+
+
+            <div class="about-text">
+
+                <h2>
+                    About Sidra Beauty Salon
+                </h2>
+
+                <p>
+                    Welcome to Sidra Beauty Salon,
+                    a place where beauty, style and
+                    confidence come together.
+                </p>
+
+                <p>
+                    Our professional team provides
+                    high-quality beauty services using
+                    modern techniques and premium products.
+                </p>
+
+                <p>
+                    From hair styling and makeup to
+                    relaxing facials and bridal services,
+                    we are here to make you feel beautiful.
+                </p>
+
+                <a
+                    href="#services"
+                    class="btn">
+
+                    Explore Services
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= SERVICES ================= -->
+
+    <section
+        class="services"
+        id="services">
+
+
+        <div class="section-title">
+
+            <h2>
+                Our Services
+            </h2>
+
+            <p>
+                Professional beauty services for you
+            </p>
+
+        </div>
+
+
+        <div class="service-container">
+
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    💇‍♀️
+                </div>
+
+                <h3>
+                    Hair Styling
+                </h3>
+
+                <p>
+                    Modern haircuts and beautiful
+                    hairstyles for every occasion.
+                </p>
+
+                <div class="price">
+                    Rs. 1,500
+                </div>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    💆‍♀️
+                </div>
+
+                <h3>
+                    Facial
+                </h3>
+
+                <p>
+                    Relaxing facial treatments for
+                    fresh and glowing skin.
+                </p>
+
+                <div class="price">
+                    Rs. 2,000
+                </div>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    💄
+                </div>
+
+                <h3>
+                    Makeup
+                </h3>
+
+                <p>
+                    Professional makeup for parties,
+                    events and special occasions.
+                </p>
+
+                <div class="price">
+                    Rs. 5,000
+                </div>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    💅
+                </div>
+
+                <h3>
+                    Manicure
+                </h3>
+
+                <p>
+                    Complete nail care for beautiful
+                    and healthy hands.
+                </p>
+
+                <div class="price">
+                    Rs. 1,200
+                </div>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    🦶
+                </div>
+
+                <h3>
+                    Pedicure
+                </h3>
+
+                <p>
+                    Relaxing pedicure treatment for
+                    beautiful feet.
+                </p>
+
+                <div class="price">
+                    Rs. 1,500
+                </div>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    👰
+                </div>
+
+                <h3>
+                    Bridal Makeup
+                </h3>
+
+                <p>
+                    Complete bridal beauty package
+                    for your special day.
+                </p>
+
+                <div class="price">
+                    Rs. 15,000
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= GALLERY ================= -->
+
+    <section id="gallery">
+
+
+        <div class="section-title">
+
+            <h2>
+                Our Gallery
+            </h2>
+
+            <p>
+                A glimpse of our beauty work
+            </p>
+
+        </div>
+
+
+        <div class="gallery-container">
+
+
+            <div class="gallery-item">
+
+                <img
+                    src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80"
+                    alt="Salon Interior">
+
+            </div>
+
+
+            <div class="gallery-item">
+
+                <img
+                    src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80"
+                    alt="Beauty Makeup">
+
+            </div>
+
+
+            <div class="gallery-item">
+
+                <img
+                    src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=800&q=80"
+                    alt="Makeup">
+
+            </div>
+
+
+            <div class="gallery-item">
+
+                <img
+                    src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=800&q=80"
+                    alt="Hair Style">
+
+            </div>
+
+
+            <div class="gallery-item">
+
+                <img
+                    src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=800&q=80"
+                    alt="Salon">
+
+            </div>
+
+
+            <div class="gallery-item">
+
+                <img
+                    src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=80"
+                    alt="Beauty Salon">
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= WHY US ================= -->
+
+    <section class="why-us">
+
+
+        <div class="section-title">
+
+            <h2>
+                Why Choose Sidra?
+            </h2>
+
+            <p>
+                Your beauty and satisfaction are
+                our priority.
+            </p>
+
+        </div>
+
+
+        <div class="why-container">
+
+
+            <div class="why-card">
+
+                <div class="why-icon">
+                    ⭐
+                </div>
+
+                <h3>
+                    Expert Stylists
+                </h3>
+
+                <p>
+                    Experienced professionals who
+                    understand your beauty needs.
+                </p>
+
+            </div>
+
+
+            <div class="why-card">
+
+                <div class="why-icon">
+                    💎
+                </div>
+
+                <h3>
+                    Premium Products
+                </h3>
+
+                <p>
+                    Quality products for better
+                    beauty results.
+                </p>
+
+            </div>
+
+
+            <div class="why-card">
+
+                <div class="why-icon">
+                    ❤️
+                </div>
+
+                <h3>
+                    Customer Care
+                </h3>
+
+                <p>
+                    We make sure every client feels
+                    comfortable and valued.
+                </p>
+
+            </div>
+
+
+            <div class="why-card">
+
+                <div class="why-icon">
+                    ✨
+                </div>
+
+                <h3>
+                    Modern Style
+                </h3>
+
+                <p>
+                    Latest beauty trends and modern
+                    styling techniques.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= APPOINTMENT ================= -->
+
+    <section
+        class="appointment"
+        id="appointment">
+
+
+        <div class="section-title">
+
+            <h2>
+                Book Your Appointment
+            </h2>
+
+            <p>
+                Reserve your beauty session today.
+            </p>
+
+        </div>
+
+
+        <div class="form-box">
+
+
+            <form id="appointmentForm">
+
+
+                <div class="form-group">
+
+                    <label>
+                        Your Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your name"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="03XX-XXXXXXX"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Select Service
+                    </label>
+
+                    <select
+                        id="service"
+                        required>
+
+                        <option value="">
+                            Choose a service
+                        </option>
+
+                        <option>
+                            Hair Styling
+                        </option>
+
+                        <option>
+                            Facial
+                        </option>
+
+                        <option>
+                            Makeup
+                        </option>
+
+                        <option>
+                            Manicure
+                        </option>
+
+                        <option>
+                            Pedicure
+                        </option>
+
+                        <option>
+                            Bridal Makeup
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Appointment Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="date"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Message
+                    </label>
+
+                    <textarea
+                        id="message"
+                        rows="5"
+                        placeholder="Write your message..."></textarea>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="btn">
+
+                    Confirm Appointment
+
+                </button>
+
+
+                <div
+                    id="successMessage">
+                </div>
+
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= CONTACT ================= -->
+
+    <section id="contact">
+
+
+        <div class="section-title">
+
+            <h2>
+                Contact Sidra Beauty Salon
+            </h2>
+
+            <p>
+                We would love to hear from you.
+            </p>
+
+        </div>
+
+
+        <div class="contact-container">
+
+
+            <div class="contact-card">
+
+                <div class="contact-icon">
+                    📍
+                </div>
+
+                <h3>
+                    Address
+                </h3>
+
+                <p>
+                    Main Beauty Street<br>
+                    Karachi, Pakistan
+                </p>
+
+            </div>
+
+
+            <div class="contact-card">
+
+                <div class="contact-icon">
+                    📞
+                </div>
+
+                <h3>
+                    Phone
+                </h3>
+
+                <p>
+                    0300-1234567
+                </p>
+
+            </div>
+
+
+            <div class="contact-card">
+
+                <div class="contact-icon">
+                    📧
+                </div>
+
+                <h3>
+                    Email
+                </h3>
+
+                <p>
+                    sidrabeautysalon@gmail.com
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <h2>
+            ✨ Sidra Beauty Salon
+        </h2>
+
+        <p>
+            Beauty • Style • Confidence
+        </p>
+
+        <p>
+            © 2026 Sidra Beauty Salon.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+
+        /* Mobile Menu */
+
+        function toggleMenu() {
+
+            const navbar =
+                document.getElementById("navbar");
+
+            navbar.classList.toggle("active");
+
+        }
+
+
+        /* Close Mobile Menu */
+
+        const links =
+            document.querySelectorAll("nav a");
+
+        links.forEach(function(link) {
+
+            link.addEventListener(
+                "click",
+                function() {
+
+                    document
+                    .getElementById("navbar")
+                    .classList.remove("active");
+
+                }
+            );
+
+        });
+
+
+        /* Appointment Form */
+
+        document
+        .getElementById("appointmentForm")
+        .addEventListener(
+            "submit",
+            function(event) {
+
+                event.preventDefault();
+
+                const name =
+                    document.getElementById("name").value;
+
+                const service =
+                    document.getElementById("service").value;
+
+                const date =
+                    document.getElementById("date").value;
+
+                const success =
+                    document.getElementById(
+                        "successMessage"
+                    );
+
+
+                success.style.display = "block";
+
+
+                success.innerHTML =
+
+                    "✅ Thank you <strong>" +
+
+                    name +
+
+                    "</strong>!<br>" +
+
+                    "Your appointment for <strong>" +
+
+                    service +
+
+                    "</strong> on <strong>" +
+
+                    date +
+
+                    "</strong> has been submitted.";
+
+
+                document
+                .getElementById("appointmentForm")
+                .reset();
+
+            }
+        );
+
+
+        /* Disable Previous Dates */
+
+        const dateInput =
+            document.getElementById("date");
+
+        const today =
+            new Date();
+
+        const year =
+            today.getFullYear();
+
+        const month =
+            String(
+                today.getMonth() + 1
+            ).padStart(2, "0");
+
+        const day =
+            String(
+                today.getDate()
+            ).padStart(2, "0");
+
+        dateInput.min =
+            year + "-" + month + "-" + day;
+
+
+    </script>
+
+
+</body>
+</html>
